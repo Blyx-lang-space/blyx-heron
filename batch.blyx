@@ -1,0 +1,34 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use heron;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn heron_batch_header() -> str { "state\tnow" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn heron_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 2 { return [-1]; }
+    let raw_state = text_trim(args_at(fields, 0));
+    let state = batch_numbers(raw_state);
+    if len(state) == 0 && raw_state != "[]" { return [1]; }
+    let raw_now = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_now) { return [2]; }
+    let now = text_number(raw_now);
+    let result = he_age(state, now);
+    [0, result]
+}

@@ -1,0 +1,23 @@
+use std::cli;
+use batch;
+
+fn close_values(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let mut magnitude = at(expected, i);
+        if magnitude < 0.0 { magnitude = -magnitude; }
+        let limit = 0.00000001 * (1.0 + magnitude);
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+fn main() {
+    if !close_values(heron_batch_record("50,10,1,0,0,0\t15"), [0, 5]) { process_exit(10); }
+    if !close_values(heron_batch_record("53,20,2,0,0,0\t20"), [0, 0]) { process_exit(11); }
+    if !close_values(heron_batch_record("50,10,1,0,0,0\t15\textra"), [-1]) { process_exit(21); }
+    if !close_values(heron_batch_record("1,,3\t15"), [1]) { process_exit(30); }
+    if !close_values(heron_batch_record("50,10,1,0,0,0\tunknown"), [2]) { process_exit(31); }
+}

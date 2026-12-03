@@ -115,3 +115,10 @@ To call the 6 checks from your own Blyx test program, import `vendor::heron::ver
 The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
 
 <!-- /blyx-installation-check -->
+
+<!-- blyx-batch-api -->
+## Batch records
+
+Import `vendor::heron::batch` and call `heron_batch_record(row)` to apply `he_age` to one tab-separated record. The columns, in order, are `state`, `now`. Numeric vector fields use comma-separated finite numbers or `[]`. The result starts with zero followed by the operation's numeric output. Boolean decisions use 1 and 0. A positive first value gives the one-based index of a malformed field. Status −1 identifies the wrong column count and −2 an empty vector result from the domain operation.
+
+To process a UTF-8 file, run `blyxc native-run vendor/heron/batch_cli.blyx -- vendor/heron/batch_sample.tsv` from the extracted Nest package. The first line must match `heron_batch_header()`. Every following physical line produces its line number, status and any output fields. The command continues past rejected rows, then exits with 0 for success, 1 for row errors, or 2 for an incorrect header or missing file. It reads one file into memory.

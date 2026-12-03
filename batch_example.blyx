@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(heron_batch_header());
+    println!(heron_batch_record("50,10,1,0,0,0\t15"));
+    println!(heron_batch_record("53,20,2,0,0,0\t20"));
+}

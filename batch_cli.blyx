@@ -1,0 +1,8 @@
+use std::cli;
+use batch_file;
+
+fn main() {
+    let args = cli_args();
+    if args_len(args) != 1 { stderr_line("Usage: batch_cli FILE.tsv"); process_exit(2); }
+    process_exit(heron_batch_file(args_at(args, 0)));
+}
