@@ -1,0 +1,56 @@
+use std::cli;
+use std::text;
+use batch;
+
+// The first binding item holds the physical column count, followed by the required positions.
+pub fn heron_bind_columns(header: str) -> arglist {
+    let actual = text_split(header, "\t");
+    let required = text_split(heron_batch_header(), "\t");
+    let mut bound = args_push(args_new(), int_text(args_len(actual)));
+    let mut i = 0;
+    while i < args_len(required) {
+        let mut found = -1;
+        let mut j = 0;
+        while j < args_len(actual) {
+            if args_at(actual, j) == args_at(required, i) {
+                if found >= 0 { return args_new(); }
+                found = j;
+            }
+            j += 1;
+        }
+        if found < 0 { return args_new(); }
+        bound = args_push(bound, int_text(found));
+        i += 1;
+    }
+    bound
+}
+
+fn window_position(raw: str, width: i64) -> i64 {
+    let mut digits = raw;
+    let mut value = 0;
+    if digits == "" { return -1; }
+    while digits != "" {
+        let mut digit = 0;
+        while digit < 10 && !text_starts(digits, int_text(digit)) { digit += 1; }
+        if digit == 10 || value > (width - 1) / 10 { return -1; }
+        value = value * 10 + digit;
+        if value >= width { return -1; }
+        digits = text_after(digits, int_text(digit));
+    }
+    value
+}
+
+pub fn heron_bound_record(binding: arglist, row: str) -> vector {
+    let fields = text_split(row, "\t");
+    let width = args_len(fields);
+    if args_len(binding) != 3 || args_at(binding, 0) != int_text(width) { return [-1]; }
+    let mut projection = args_new();
+    let mut i = 1;
+    while i < args_len(binding) {
+        let column = window_position(args_at(binding, i), width);
+        if column < 0 { return [-1]; }
+        projection = args_push(projection, args_at(fields, column));
+        i += 1;
+    }
+    heron_batch_record(args_join(projection, "\t"))
+}

@@ -2,20 +2,27 @@ use std::cli;
 use std::fs;
 use std::text;
 use batch;
+use window;
 
 // Read a UTF-8 TSV snapshot. Each non-header line gets one numbered receipt,
 // including malformed or blank lines. A bad row does not prevent later rows running.
 pub fn heron_batch_file(path: str) -> i64 {
     if !is_file(path) { stderr_line("Input file was not found."); return 2; }
     let lines = text_lines(read_text(path));
-    if args_len(lines) == 0 || args_at(lines, 0) != heron_batch_header() {
+    if args_len(lines) == 0 { stderr_line("Missing TSV header."); return 2; }
+    let header = args_at(lines, 0);
+    let exact = header == heron_batch_header();
+    let binding = heron_bind_columns(header);
+    if args_len(binding) == 0 {
         stderr_line(text_concat("Expected TSV header: ", heron_batch_header()));
         return 2;
     }
     let mut i = 1;
     let mut errors = false;
     while i < args_len(lines) {
-        let receipt = heron_batch_record(args_at(lines, i));
+        let mut receipt = [];
+        if exact { receipt = heron_batch_record(args_at(lines, i)); }
+        else { receipt = heron_bound_record(binding, args_at(lines, i)); }
         print!(i + 1);
         let mut j = 0;
         while j < len(receipt) {

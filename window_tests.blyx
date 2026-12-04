@@ -1,0 +1,22 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = heron_bind_columns("trace_id\tnow\tstate");
+    let result = heron_bound_record(binding, "request-42\t15\t50,10,1,0,0,0");
+
+    let a0 = heron_batch_record("50,10,1,0,0,0\t15");
+    let b0 = heron_bound_record(binding, "request-42\t15\t50,10,1,0,0,0");
+    if len(a0) != len(b0) || at(a0, 0) != 0.0 { process_exit(1); }
+    let mut pos0 = 0; while pos0 < len(a0) { if at(a0, pos0) != at(b0, pos0) { process_exit(2); } pos0 += 1; }
+    let a1 = heron_batch_record("53,20,2,0,0,0\t20");
+    let b1 = heron_bound_record(binding, "request-42\t20\t53,20,2,0,0,0");
+    if len(a1) != len(b1) || at(a1, 0) != 0.0 { process_exit(1); }
+    let mut pos1 = 0; while pos1 < len(a1) { if at(a1, pos1) != at(b1, pos1) { process_exit(2); } pos1 += 1; }
+    if args_len(heron_bind_columns("trace_id\tnow\tstate\tstate")) != 0 { process_exit(3); }
+    if args_len(heron_bind_columns("trace_id")) != 0 { process_exit(4); }
+    if at(heron_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
+    if at(heron_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+}

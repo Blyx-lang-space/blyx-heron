@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = heron_bind_columns("trace_id\tnow\tstate");
+    let result = heron_bound_record(binding, "request-42\t15\t50,10,1,0,0,0");
+    println!("Bound result");
+    println!(result);
+}
