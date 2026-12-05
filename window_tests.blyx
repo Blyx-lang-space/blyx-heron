@@ -19,4 +19,12 @@ fn main() {
     if args_len(heron_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(heron_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(heron_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = heron_bind_columns("﻿state\tnow");
+    let clean = heron_bind_columns("state\tnow");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = heron_bound_record(exported, "50,10,1,0,0,0\t15");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(heron_bind_columns("state\t﻿now")) != 0 { process_exit(43); }
+    if args_len(heron_bind_columns("﻿﻿state\tnow")) != 0 { process_exit(44); }
 }

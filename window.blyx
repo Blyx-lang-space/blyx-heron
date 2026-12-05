@@ -4,7 +4,10 @@ use batch;
 
 // The first binding item holds the physical column count, followed by the required positions.
 pub fn heron_bind_columns(header: str) -> arglist {
-    let actual = text_split(header, "\t");
+    // Some spreadsheet exports put a UTF-8 BOM before the first column.
+    let mut names = header;
+    if text_starts(header, "﻿") { names = text_after(header, "﻿"); }
+    let actual = text_split(names, "\t");
     let required = text_split(heron_batch_header(), "\t");
     let mut bound = args_push(args_new(), int_text(args_len(actual)));
     let mut i = 0;
