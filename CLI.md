@@ -1,6 +1,6 @@
-# Heron command-line demo 0.3.0
+# Heron command-line demo 0.3.1
 
-Download and extract the archive for your operating system. Run `./heron-demo` for the original project example. In PowerShell, use `.\heron-demo.exe`. [Verified native downloads](https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.0)
+Download and extract the archive for your operating system. Run `./heron-demo` for the original project example. In PowerShell, use `.\heron-demo.exe`. [Verified native downloads](https://github.com/Blyx-lang-space/blyx-heron/releases/tag/cli-v0.3.1)
 
 ## Process a TSV file
 
@@ -17,4 +17,4 @@ blyxc build workflow_cli.blyx -o demo-local
 ./demo-local --batch-file window_sample.tsv
 ```
 
-On Windows compile to `demo-local.exe` and run `.\demo-local.exe`. The release uses the numerical Blyx toolchain, `blyxc 0.3.0`. Its Windows x64, Linux x64 and Apple Silicon macOS builds ran the original example and both header orderings. [Compiler inputs and release procedure](https://github.com/Rahulchaube1/blyxxxx/tree/ecosystem-v0.3.0/tools)
+On Windows compile to `demo-local.exe` and run `.\demo-local.exe`. The release uses the numerical Blyx toolchain, `blyxc 0.3.0`. Its Windows x64, Linux x64 and Apple Silicon macOS builds ran the original example and both header orderings. [Compiler inputs and release procedure](https://github.com/Rahulchaube1/blyxxxx/tree/ecosystem-v0.3.1/tools)
